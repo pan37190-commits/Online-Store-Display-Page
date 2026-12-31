@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECH GEAR｜科技硬體旗艦商城</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #f8fafc;
+      --bg-card: #ffffff;
+      --neon-blue: #10b981;
+      --neon-purple: #059669;
+      --neon-cyan: #047857;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 25%, rgba(5, 150, 105, 0.07) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    .font-tech {
+      font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+    }
+
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #page-loader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .glass-panel {
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #d1fae5;
+    }
+
+    .neon-text {
+      text-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .neon-btn {
+      position: relative;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .neon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .product-card {
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: #10b981;
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.14);
+    }
+
+    .dropdown-parent { position: relative; }
+    .dropdown-menu {
+      position: absolute; top: 100%; left: 0; min-width: 220px;
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: all 0.25s ease; z-index: 60;
+    }
+    .dropdown-parent:hover > .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .sub-dropdown-parent { position: relative; }
+    .sub-dropdown-menu {
+      position: absolute; top: 0; left: 100%; min-width: 190px;
+      opacity: 0; visibility: hidden; transform: translateX(8px);
+      transition: all 0.25s ease;
+    }
+    .sub-dropdown-parent:hover > .sub-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(0); }
+
+    .spec-diff {
+      background: #ecfdf5;
+      color: #047857;
+      font-weight: 700;
+      border-left: 3px solid #10b981;
+    }
+
+    .loader-ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 3px solid #d1fae5; border-top-color: #10b981;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .page-view { display: none; animation: fadeIn 0.28s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-link.active {
+      color: #059669;
+      font-weight: 800;
+      border-bottom: 2px solid #10b981;
+      padding-bottom: 2px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 999px; }
+
+    @media (max-width: 1024px) {
+      .sub-dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; padding-left: 1rem; }
+    }
+    @keyframes badgePop { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+    .badge-pop { animation: badgePop 0.35s ease; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <div id="page-loader">
+    <div class="loader-ring mb-4"></div>
+    <h2 class="font-tech text-2xl font-bold tracking-widest text-emerald-600">TECH GEAR</h2>
+    <p class="text-slate-500 text-sm mt-1">正在載入硬體商城...</p>
+  </div>
+
+  <div class="cyber-grid"></div>
+
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 shrink-0 group text-left">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-md shadow-emerald-500/20 group-hover:scale-105 transition">
+            <i class="fa-solid fa-microchip text-white text-lg"></i>
+          </div>
+          <div class="leading-none">
+            <span class="font-tech text-lg sm:text-xl font-black tracking-wider text-emerald-700">TECH GEAR</span>
+            <span class="block text-[10px] text-slate-500 tracking-[0.2em]">科技硬體旗艦商城</span>
+          </div>
+        </button>
+
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
+          <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-link active hover:text-emerald-600 transition">首頁</button>
+          <button type="button" data-page="catalog" onclick="navigateTo('catalog')" class="nav-link hover:text-emerald-600 transition">商品分類</button>
+          <button type="button" data-page="diy-builder" onclick="navigateTo('diy-builder')" class="nav-link hover:text-emerald-600 transition">電腦組裝</button>
+          <button type="button" data-page="compare" onclick="navigateTo('compare')" class="nav-link hover:text-emerald-600 transition">商品比較</button>
+          <button type="button" data-page="member" onclick="navigateTo('member')" class="nav-link hover:text-emerald-600 transition">會員中心</button>
+          <button type="button" data-page="checkout" onclick="navigateTo('checkout')" class="nav-link hover:text-emerald-600 transition">結帳頁面</button>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex items-center bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5 focus-within:border-emerald-500 transition">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs mr-2"></i>
+            <input id="nav-search-input" type="text" placeholder="搜尋 RTX 5090、CPU..." class="bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none w-36 xl:w-48" />
+          </div>
+
+          <button type="button" onclick="navigateTo('member')" title="會員中心" class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 transition">
+            <i class="fa-regular fa-user"></i>
+          </button>
+
+          <button type="button" onclick="toggleCartDrawer()" title="購物車" class="relative p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 transition">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-emerald-600 text-white font-extrabold text-[11px] min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow">0</span>
+          </button>
+
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 space-y-2">
+        <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 mb-2">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2 text-xs"></i>
+          <input id="mobile-search-input" type="text" placeholder="搜尋商品名稱或型號..." class="bg-transparent text-sm text-slate-800 outline-none w-full" />
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-sm text-slate-700">
+          <button type="button" onclick="navigateTo('home'); toggleMobileMenu();" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-left">首頁</button>
+          <button type="button" onclick="navigateTo('catalog'); toggleMobileMenu();" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-left">商品分類</button>
+          <button type="button" onclick="navigateTo('diy-builder'); toggleMobileMenu();" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-left">電腦組裝</button>
+          <button type="button" onclick="navigateTo('compare'); toggleMobileMenu();" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-left">商品比較</button>
+          <button type="button" onclick="navigateTo('member'); toggleMobileMenu();" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-left">會員中心</button>
+          <button type="button" onclick="navigateTo('checkout'); toggleMobileMenu();" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-left">結帳頁面</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-[70vh]">
+    <div id="page-home" class="page-view active">
+      <section class="py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="glass-panel rounded-3xl p-8 sm:p-12 max-w-4xl space-y-6 border-emerald-200">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              2026 次世代旗艦硬體登場｜全站滿萬折千
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-slate-900">
+              <span class="block">打造你的</span>
+              <span class="block text-emerald-600 neon-text">夢想電腦</span>
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+              匯聚頂級 CPU、旗艦顯示卡、極速 DDR5 記憶體與 PCIe 5.0 SSD。清爽白綠介面、獨立分頁設計，帶給您流暢專業的選購體驗。
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button type="button" onclick="navigateTo('catalog')" class="neon-btn px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base inline-flex items-center gap-2 shadow-lg">
+                <i class="fa-solid fa-bolt"></i> 立即選購商品
+              </button>
+              <button type="button" onclick="navigateTo('diy-builder')" class="px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-screwdriver-wrench"></i> 開始 DIY 組裝
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+            <div>
+              <p class="font-tech text-xs text-emerald-600 tracking-[0.2em] uppercase">HOT RECOMMENDATIONS</p>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">焦點推薦與限時特惠</h2>
+            </div>
+            <div class="flex flex-wrap gap-2" id="highlight-tabs">
+              <button type="button" onclick="renderHighlightTab('hot', this)" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 border border-emerald-600 text-white transition">熱門商品</button>
+              <button type="button" onclick="renderHighlightTab('new', this)" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:border-emerald-400 transition">最新上市</button>
+              <button type="button" onclick="renderHighlightTab('sale', this)" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:border-emerald-400 transition">限時特價</button>
+              <button type="button" onclick="renderHighlightTab('top', this)" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:border-emerald-400 transition">熱銷排行榜</button>
+            </div>
+          </div>
+          <div id="highlight-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-catalog" class="page-view">
+      <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="font-tech text-xs text-emerald-600 tracking-[0.2em] uppercase">FULL HARDWARE CATALOG</p>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">完整電腦硬體商城</h2>
+            </div>
+            <p id="catalog-count" class="text-sm text-slate-500">顯示 0 項商品</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">關鍵字搜尋</label>
+              <input id="filter-search" type="text" placeholder="輸入名稱/型號/規格..." oninput="applyFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">商品分類</label>
+              <select id="filter-category" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none focus:border-emerald-500">
+                <option value="ALL">全部分類 (12大類)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">品牌篩選</label>
+              <select id="filter-brand" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none focus:border-emerald-500">
+                <option value="ALL">全部品牌</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">價格區間</label>
+              <select id="filter-price" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none focus:border-emerald-500">
+                <option value="ALL">不限價格</option>
+                <option value="0-5000">NT$ 5,000 以下</option>
+                <option value="5000-15000">NT$ 5,000 - 15,000</option>
+                <option value="15000-35000">NT$ 15,000 - 35,000</option>
+                <option value="35000-999999">NT$ 35,000 以上</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">排序方式</label>
+              <div class="flex gap-2">
+                <select id="filter-sort" onchange="applyFilters()" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-sm text-slate-800 outline-none focus:border-emerald-500">
+                  <option value="popular">熱門程度優先</option>
+                  <option value="price-asc">價格：由低到高</option>
+                  <option value="price-desc">價格：由高到低</option>
+                </select>
+                <button type="button" onclick="resetFilters()" title="清除篩選條件" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-emerald-50 border border-slate-200 text-slate-600 text-xs transition">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-diy-builder" class="page-view">
+      <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-8">
+            <p class="font-tech text-xs text-emerald-600 tracking-[0.2em] uppercase">INTERACTIVE PC CONFIGURATOR</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">DIY 互動式電腦組裝系統</h2>
+            <p class="text-slate-500 text-sm mt-1">自由挑選八大核心組件，系統將即時檢測腳位與電源瓦數相容性，並支援一鍵加入購物車。</p>
+          </div>
+          <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 glass-panel rounded-3xl p-5 sm:p-6 space-y-4" id="diy-selectors"></div>
+            <div class="lg:col-span-4 glass-panel rounded-3xl p-5 sm:p-6 lg:sticky lg:top-24 space-y-5">
+              <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-gauge-high text-emerald-600"></i> 組裝清單與檢測
+              </h3>
+              <div id="diy-summary-list" class="space-y-2 text-xs max-h-60 overflow-y-auto pr-1">
+                <p class="text-slate-500">尚未選擇任何組件，請由左側挑選。</p>
+              </div>
+              <div id="diy-compat-box" class="rounded-2xl p-3.5 text-xs border border-emerald-200 bg-emerald-50 text-emerald-800">
+                <i class="fa-solid fa-circle-check mr-1"></i> 目前尚未發生相容性衝突。
+              </div>
+              <div class="border-t border-slate-200 pt-4 space-y-2">
+                <div class="flex justify-between text-xs text-slate-500">
+                  <span>預估系統功耗</span>
+                  <span id="diy-wattage" class="text-emerald-700 font-bold">0 W</span>
+                </div>
+                <div class="flex justify-between items-baseline">
+                  <span class="text-sm text-slate-700 font-medium">組裝總價</span>
+                  <span id="diy-total-price" class="font-tech text-2xl font-black text-emerald-600">NT$ 0</span>
+                </div>
+              </div>
+              <button type="button" onclick="addDiyToCart()" class="w-full neon-btn py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-cart-plus"></i> 一鍵加入購物車
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-compare" class="page-view">
+      <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-6">
+            <p class="font-tech text-xs text-emerald-600 tracking-[0.2em] uppercase">HARDWARE COMPARISON</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">硬體規格比較表</h2>
+            <p class="text-slate-500 text-sm mt-1">選擇三款不同型號進行對比，綠色標示欄位代表規格具有顯著差異。</p>
+          </div>
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+              <select id="cmp-1" onchange="renderComparisonTable()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none focus:border-emerald-500"></select>
+              <select id="cmp-2" onchange="renderComparisonTable()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none focus:border-emerald-500"></select>
+              <select id="cmp-3" onchange="renderComparisonTable()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none focus:border-emerald-500"></select>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr class="border-b border-slate-200 text-slate-700 bg-emerald-50" id="cmp-thead"></tr>
+                </thead>
+                <tbody id="cmp-tbody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-member" class="page-view">
+      <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-6">
+            <p class="font-tech text-xs text-emerald-600 tracking-[0.2em] uppercase">MEMBER & REWARDS</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">會員中心與優惠管理</h2>
+          </div>
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 glass-panel rounded-3xl p-6 space-y-5">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-2xl font-black text-white shadow-md">
+                  <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div>
+                  <h3 id="member-name-display" class="text-lg font-bold text-slate-900">訪客模式</h3>
+                  <span id="member-tier-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">尚未登入</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                  <p id="member-fav-count" class="font-tech text-xl font-bold text-emerald-600">0</p>
+                  <p class="text-xs text-slate-500">收藏商品</p>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                  <p id="member-order-count" class="font-tech text-xl font-bold text-emerald-600">0</p>
+                  <p class="text-xs text-slate-500">訂單紀錄</p>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="openMemberModal()" class="flex-1 neon-btn py-2.5 rounded-xl text-xs font-bold">登入 / 註冊</button>
+                <button type="button" onclick="logoutMember()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 border border-slate-200 text-xs text-slate-600 hover:text-rose-600 transition">登出</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 glass-panel rounded-3xl p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid fa-ticket text-emerald-600"></i> 我的優惠券與折扣碼
+                </h3>
+                <div class="flex gap-2">
+                  <input id="member-coupon-input" type="text" placeholder="輸入代碼如 TECH2026" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 outline-none focus:border-emerald-500" />
+                  <button type="button" onclick="applyCouponCode('member-coupon-input')" class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">套用折扣</button>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                <div class="rounded-2xl p-3.5 border border-emerald-200 bg-emerald-50 flex justify-between items-center">
+                  <div>
+                    <p class="font-tech font-bold text-emerald-700 text-sm">TECH2026</p>
+                    <p class="text-slate-600 mt-0.5">全館現折 NT$ 1,500（滿 NT$ 10,000）</p>
+                  </div>
+                  <button type="button" onclick="quickUseCoupon('TECH2026')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">領用</button>
+                </div>
+                <div class="rounded-2xl p-3.5 border border-emerald-200 bg-emerald-50 flex justify-between items-center">
+                  <div>
+                    <p class="font-tech font-bold text-emerald-700 text-sm">VIP95</p>
+                    <p class="text-slate-600 mt-0.5">尊榮會員全單 95 折優惠</p>
+                  </div>
+                  <button type="button" onclick="quickUseCoupon('VIP95')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">領用</button>
+                </div>
+              </div>
+              <div class="border-t border-slate-200 pt-4">
+                <h4 class="font-bold text-sm text-slate-800 mb-2">最近模擬訂單紀錄</h4>
+                <ol id="member-orders-list" class="list-decimal list-inside text-xs text-slate-500 space-y-1.5">
+                  <li>目前尚無訂單紀錄，歡迎選購心儀的硬體設備。</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-checkout" class="page-view">
+      <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-6">
+            <p class="font-tech text-xs text-emerald-600 tracking-[0.2em] uppercase">SECURE CHECKOUT SIMULATION</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">結帳與訂單確認</h2>
+            <p class="text-xs text-amber-700 mt-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i>注意：本網站為前端互動展示，所有付款與交易流程皆為模擬演示，不會進行實際扣款。</p>
+          </div>
+          <form id="checkout-form" onsubmit="submitOrder(event)" class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-6">
+              <div>
+                <h3 class="font-bold text-slate-900 mb-3 text-base">1. 訂購人與收件資料</h3>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs text-slate-500 mb-1">姓名 *</label>
+                    <input id="chk-name" required type="text" placeholder="請輸入真實姓名" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-emerald-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-500 mb-1">聯絡電話 *</label>
+                    <input id="chk-phone" required type="tel" placeholder="09xx-xxx-xxx" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-emerald-500" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs text-slate-500 mb-1">電子郵件 *</label>
+                    <input id="chk-email" required type="email" placeholder="name@example.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-emerald-500" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs text-slate-500 mb-1">收件地址 *</label>
+                    <input id="chk-address" required type="text" placeholder="高雄市三民區..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-emerald-500" />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 mb-3 text-base">2. 配送方式</h3>
+                <div class="grid sm:grid-cols-3 gap-3 text-sm text-slate-700">
+                  <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-emerald-400">
+                    <input type="radio" name="shipping" value="150" checked onchange="renderCheckoutSummary()" class="accent-emerald-600" />
+                    <span>宅配 (NT$ 150)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-emerald-400">
+                    <input type="radio" name="shipping" value="60" onchange="renderCheckoutSummary()" class="accent-emerald-600" />
+                    <span>超商取貨 (NT$ 60)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-emerald-400">
+                    <input type="radio" name="shipping" value="0" onchange="renderCheckoutSummary()" class="accent-emerald-600" />
+                    <span>到店自取 (免運)</span>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 mb-3 text-base">3. 付款方式 (模擬流程)</h3>
+                <div class="grid sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                  <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-emerald-400">
+                    <input type="radio" name="payment" value="信用卡" checked class="accent-emerald-600" />
+                    <span><i class="fa-regular fa-credit-card mr-1 text-emerald-600"></i> 信用卡一次付清</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-emerald-400">
+                    <input type="radio" name="payment" value="ATM 轉帳" class="accent-emerald-600" />
+                    <span><i class="fa-solid fa-building-columns mr-1 text-emerald-600"></i> ATM 虛擬帳號轉帳</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-emerald-400">
+                    <input type="radio" name="payment" value="貨到付款" class="accent-emerald-600" />
+                    <span><i class="fa-solid fa-truck-fast mr-1 text-emerald-600"></i> 貨到付款</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-emerald-400">
+                    <input type="radio" name="payment" value="電子支付" class="accent-emerald-600" />
+                    <span><i class="fa-solid fa-wallet mr-1 text-emerald-600"></i> 電子支付 (LINE Pay)</span>
+                  </label>
+                </div>
+              </div>
+              <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                <input id="chk-agree" type="checkbox" required class="accent-emerald-600" />
+                <span>我已閱讀並同意退換貨政策與隱私權政策，並了解本系統為模擬結帳流程。</span>
+              </label>
+            </div>
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-4 lg:sticky lg:top-24">
+              <h3 class="font-bold text-lg text-slate-900">訂單明細</h3>
+              <div id="checkout-items" class="space-y-2 text-xs max-h-56 overflow-y-auto pr-1 border-b border-slate-200 pb-3 text-slate-700"></div>
+              <div class="flex gap-2">
+                <input id="chk-coupon-input" type="text" placeholder="輸入優惠碼 (如 TECH2026)" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-emerald-500" />
+                <button type="button" onclick="applyCouponCode('chk-coupon-input')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">套用</button>
+              </div>
+              <div class="space-y-2 text-sm pt-2">
+                <div class="flex justify-between text-slate-500"><span>商品小計</span><span id="chk-subtotal">NT$ 0</span></div>
+                <div class="flex justify-between text-emerald-600 font-medium"><span>優惠折扣</span><span id="chk-discount">- NT$ 0</span></div>
+                <div class="flex justify-between text-slate-500"><span>運費</span><span id="chk-shipping">NT$ 150</span></div>
+                <div class="flex justify-between items-baseline border-t border-slate-200 pt-3">
+                  <span class="font-bold text-slate-900">最終應付金額</span>
+                  <span id="chk-total" class="font-tech text-2xl font-black text-emerald-600">NT$ 0</span>
+                </div>
+              </div>
+              <button type="submit" class="w-full neon-btn py-3.5 rounded-xl font-bold text-sm shadow-lg">
+                <i class="fa-solid fa-lock mr-1"></i> 確認送出模擬訂單
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footer" class="border-t border-emerald-100 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <span class="font-tech text-base font-black text-emerald-700">TECH GEAR｜科技硬體旗艦商城</span>
+        <span>Copyright &copy; 2026 TECH GEAR. All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cart-overlay" onclick="toggleCartDrawer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white border-l border-emerald-200 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+      <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-cart-shopping text-emerald-600"></i> 購物車清單
+      </h3>
+      <button type="button" onclick="toggleCartDrawer()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-slate-200 space-y-3 bg-slate-50">
+      <div class="flex justify-between text-xs text-slate-500"><span>商品總數</span><span id="cart-drawer-count" class="text-slate-800 font-bold">0 件</span></div>
+      <div class="flex justify-between text-xs text-emerald-600 font-medium"><span>已折抵優惠</span><span id="cart-drawer-discount">- NT$ 0</span></div>
+      <div class="flex justify-between items-baseline">
+        <span class="text-sm text-slate-700 font-bold">總計金額</span>
+        <span id="cart-drawer-total" class="font-tech text-xl font-black text-emerald-600">NT$ 0</span>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="clearCart()" class="px-4 py-3 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-xs text-slate-600 hover:text-rose-600 transition">清空</button>
+        <button type="button" onclick="toggleCartDrawer(); navigateTo('checkout');" class="flex-1 neon-btn py-3 rounded-xl text-center font-bold text-sm">前往結帳</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 relative border border-emerald-200 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <div id="member-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 relative border border-emerald-200 shadow-2xl">
+      <button type="button" onclick="closeMemberModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="font-bold text-xl text-slate-900 mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-user-astronaut text-emerald-600"></i> 會員登入 / 快速註冊
+      </h3>
+      <form onsubmit="handleMemberLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">會員暱稱 / 姓名</label>
+          <input id="login-name" required type="text" placeholder="例如：陳科技" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">電子郵件</label>
+          <input id="login-email" required type="email" placeholder="tech@example.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-emerald-500" />
+        </div>
+        <button type="submit" class="w-full neon-btn py-3 rounded-xl font-bold text-sm">登入並開啟尊榮會員</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="order-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center border border-emerald-200 shadow-2xl">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 border border-emerald-400 flex items-center justify-center text-emerald-600 text-3xl mb-4">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="text-xl font-black text-slate-900">模擬訂單已成立！</h3>
+      <p class="text-xs text-slate-500 mt-1">感謝您在 TECH GEAR 體驗模擬結帳流程</p>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 my-5 text-left text-xs space-y-2 text-slate-700">
+        <p>訂單編號：<span id="succ-order-id" class="font-tech text-emerald-700 font-bold"></span></p>
+        <p>訂購人：<span id="succ-name" class="text-slate-900 font-bold"></span></p>
+        <p>付款方式：<span id="succ-payment" class="text-slate-900"></span></p>
+        <p>應付金額：<span id="succ-total" class="font-tech text-emerald-600 font-bold"></span></p>
+      </div>
+      <button type="button" onclick="closeOrderSuccessModal(); navigateTo('home');" class="w-full neon-btn py-3 rounded-xl font-bold text-sm">返回首頁繼續逛逛</button>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[100] space-y-2 pointer-events-none"></div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'cpu-1', category: 'CPU 中央處理器', brand: 'Intel', name: 'Intel Core i9-14900KS 旗艦處理器', model: 'i9-14900KS',
+        img: 'Intel Core i9-14900KS.jpg',
+        price: 21900, originalPrice: 24500, stock: '現貨供應', rating: 4.9, popularity: 98, tags: ['hot', 'top'],
+        cores: '24 核心 (8P+16E)', clock: '最高 6.2 GHz', memory: 'DDR5 / DDR4', power: 150, socket: 'LGA1700', warranty: '3 年原廠保固',
+        specs: '24 核心 32 執行緒｜LGA1700 腳位｜最高 6.2GHz',
+        desc: '專為極致電競與重度運算打造的旗艦處理器，擁有驚人的單核渦輪時脈。'
+      },
+      {
+        id: 'cpu-2', category: 'CPU 中央處理器', brand: 'AMD', name: 'AMD Ryzen 9 9950X 處理器', model: 'R9-9950X',
+        img: 'AMD Ryzen 9 9950X.jpg',
+        price: 19800, originalPrice: 21900, stock: '現貨供應', rating: 4.9, popularity: 96, tags: ['new', 'hot'],
+        cores: '16 核心 32 執行緒', clock: '最高 5.7 GHz', memory: 'DDR5', power: 170, socket: 'AM5', warranty: '3 年原廠保固',
+        specs: '16 核心 Zen 5 架構｜AM5 腳位｜PCIe 5.0',
+        desc: '全新 Zen 5 架構帶來卓越能效比與多工創作效能。'
+      },
+      {
+        id: 'gpu-1', category: 'GPU 顯示卡', brand: 'NVIDIA', name: 'ROG Strix GeForce RTX 5090 32GB', model: 'RTX-5090-O32G',
+        img: 'ROG Strix GeForce RTX 5090 32GB.jpg',
+        price: 78900, originalPrice: 82900, stock: '限量供應', rating: 5.0, popularity: 100, tags: ['hot', 'new', 'top'],
+        cores: '21760 CUDA 核心', clock: '2610 MHz', memory: '32GB GDDR7', power: 575, warranty: '5 年註冊保固',
+        specs: '32GB GDDR7｜三風扇散熱｜支援 DLSS 4',
+        desc: '劃時代的 AI 光追旗艦卡，輕鬆駕馭 4K/8K 超高畫質遊戲與 3D 渲染。'
+      },
+      {
+        id: 'gpu-2', category: 'GPU 顯示卡', brand: 'NVIDIA', name: 'MSI Gaming X RTX 4080 Super', model: 'RTX-4080S-16G',
+        img: 'MSI Gaming X RTX 4080 Super.jpg',
+        price: 34900, originalPrice: 38900, stock: '現貨供應', rating: 4.8, popularity: 94, tags: ['sale', 'top'],
+        cores: '10240 CUDA 核心', clock: '2580 MHz', memory: '16GB GDDR6X', power: 320, warranty: '4 年原廠保固',
+        specs: '16GB GDDR6X｜TRI FROZR 3 散熱',
+        desc: '高性價比 4K 電競主力顯示卡，兼具安靜與強大散熱。'
+      },
+      {
+        id: 'mb-1', category: '主機板', brand: 'ASUS', name: 'ASUS ROG MAXIMUS Z790 HERO', model: 'Z790-HERO',
+        img: 'ASUS ROG MAXIMUS Z790 HERO.jpg',
+        price: 17900, originalPrice: 19900, stock: '現貨供應', rating: 4.8, popularity: 89, tags: ['hot'],
+        cores: '20+1 相供電', clock: 'DDR5 7800+ OC', memory: 'DDR5', power: 60, socket: 'LGA1700', warranty: '5 年原廠保固',
+        specs: 'ATX｜LGA1700｜DDR5｜5x M.2',
+        desc: '極致超頻與豪華供電設計，搭配炫彩 Polymo 燈效。'
+      },
+      {
+        id: 'mb-2', category: '主機板', brand: 'MSI', name: 'MSI MAG X870 TOMAHAWK WIFI', model: 'X870-TOMAHAWK',
+        img: 'MSI MAG X870 TOMAHAWK WIFI.jpg',
+        price: 11200, originalPrice: 12500, stock: '現貨供應', rating: 4.7, popularity: 87, tags: ['new'],
+        cores: '14+2+1 相供電', clock: 'DDR5 8000+ OC', memory: 'DDR5', power: 55, socket: 'AM5', warranty: '4 年原廠保固',
+        specs: 'ATX｜AM5｜Wi-Fi 7｜DDR5',
+        desc: '專為 AMD Ryzen 9000 系列打造的軍規級穩定主機板。'
+      },
+      {
+        id: 'ram-1', category: 'RAM 記憶體', brand: 'G.Skill', name: 'G.Skill Trident Z5 RGB 64GB DDR5', model: 'F5-6400J32',
+        img: 'G.Skill Trident Z5 RGB 64GB DDR5.jpg',
+        price: 7690, originalPrice: 8900, stock: '現貨供應', rating: 4.9, popularity: 91, tags: ['sale', 'hot'],
+        cores: '雙通道 (32Gx2)', clock: '6400 MT/s', memory: 'DDR5', power: 15, warranty: '終身保固',
+        specs: '64GB (32x2)｜DDR5-6400｜CL32 RGB',
+        desc: '幻鋒戟炫光設計，支援 Intel XMP 3.0 一鍵超頻。'
+      },
+      {
+        id: 'ssd-1', category: 'SSD 固態硬碟', brand: 'Samsung', name: 'Samsung 990 PRO 2TB PCIe 4.0', model: 'MZ-V9P2T0',
+        img: 'Samsung 990 PRO 2TB PCIe 4.0.jpg',
+        price: 5490, originalPrice: 6690, stock: '現貨供應', rating: 4.9, popularity: 95, tags: ['sale', 'top'],
+        cores: 'NVMe M.2 2280', clock: '讀 7450 MB/s', memory: '2TB TLC', power: 8, warranty: '5 年原廠保固',
+        specs: '2TB｜讀 7450 / 寫 6900 MB/s',
+        desc: '旗艦級讀寫速度，大幅縮短遊戲載入與大檔剪輯時間。'
+      },
+      {
+        id: 'hdd-1', category: 'HDD 傳統硬碟', brand: 'WD', name: 'WD Black 4TB 電競效能硬碟', model: 'WD4005FZBX',
+        img: 'WD Black 4TB 電競效能硬碟.jpg',
+        price: 4290, originalPrice: 4890, stock: '現貨供應', rating: 4.6, popularity: 78, tags: ['sale'],
+        cores: '7200 RPM', clock: '256MB 快取', memory: '4TB SATA3', power: 10, warranty: '5 年原廠保固',
+        specs: '4TB｜7200轉｜3.5 吋 SATA3',
+        desc: '大容量資料與遊戲庫儲存首選，雙核處理器穩定可靠。'
+      },
+      {
+        id: 'psu-1', category: '電源供應器', brand: 'Corsair', name: 'Corsair RM1000e 1000W 金牌全模組', model: 'CP-9020264',
+        img: 'Corsair RM1000e 1000W 金牌全模組.jpg',
+        price: 5890, originalPrice: 6490, stock: '現貨供應', rating: 4.8, popularity: 88, tags: ['hot'],
+        cores: 'ATX 3.0 規範', clock: '80+ 金牌認證', memory: '1000W', power: 1000, warranty: '7 年原廠保固',
+        specs: '1000W｜全模組｜原生 12VHPWR',
+        desc: '專為次世代高功耗顯卡設計，低噪音零轉速風扇模式。'
+      },
+      {
+        id: 'case-1', category: '電腦機殼', brand: 'NZXT', name: 'NZXT H9 Flow 全景玻璃機殼', model: 'CM-H91FB',
+        img: 'NZXT H9 Flow 全景玻璃機殼.jpg',
+        price: 4990, originalPrice: 5490, stock: '現貨供應', rating: 4.8, popularity: 86, tags: ['new'],
+        cores: '雙艙散熱架構', clock: '支援 360 水冷', memory: 'ATX / mATX', power: 0, warranty: '2 年原廠保固',
+        specs: '全景無柱強化玻璃｜雙艙結構',
+        desc: '極致展現水冷與 RGB 硬體美學的旗艦海景房機殼。'
+      },
+      {
+        id: 'cool-1', category: 'CPU 散熱器', brand: 'Corsair', name: 'iCUE LINK H150i RGB 360 水冷', model: 'CW-9061003',
+        img: 'iCUE LINK H150i RGB 360 水冷.jpg',
+        price: 6790, originalPrice: 7690, stock: '現貨供應', rating: 4.7, popularity: 84, tags: ['new', 'sale'],
+        cores: '360mm 冷排', clock: '2400 RPM', memory: '支援 AM5/1700', power: 15, warranty: '5 年原廠保固',
+        specs: '360mm 一體式水冷｜QX120 RGB 風扇',
+        desc: '強悍壓制旗艦 CPU 廢熱，一線串聯理線超簡潔。'
+      },
+      {
+        id: 'mon-1', category: '螢幕', brand: 'ASUS', name: 'ROG Swift OLED 32吋 4K 240Hz', model: 'PG32UCDM',
+        img: 'ROG Swift OLED 32吋 4K 240Hz.jpg',
+        price: 36900, originalPrice: 39900, stock: '限量供應', rating: 4.9, popularity: 93, tags: ['new', 'top'],
+        cores: 'QD-OLED 面板', clock: '240Hz / 0.03ms', memory: '3840x2160', power: 45, warranty: '3 年保固',
+        specs: '32吋 4K QD-OLED｜240Hz｜HDR',
+        desc: '極致純黑對比度與閃電反應速度，電競玩家夢幻螢幕。'
+      },
+      {
+        id: 'kb-1', category: '鍵盤與滑鼠', brand: 'Logitech', name: 'Logitech G PRO X Superlight 2', model: 'GPX-SL2',
+        img: 'Logitech G PRO X Superlight 2.jpg',
+        price: 4490, originalPrice: 4990, stock: '現貨供應', rating: 4.8, popularity: 90, tags: ['sale', 'hot'],
+        cores: 'HERO 2 感測器', clock: '32000 DPI', memory: '60g 超輕量', power: 5, warranty: '2 年原廠保固',
+        specs: '無線電競滑鼠｜60g｜4000Hz 輪詢率',
+        desc: '職業選手御用輕量化滑鼠，光學機械微動極速觸發。'
+      },
+      {
+        id: 'acc-1', category: '電競周邊設備', brand: 'Razer', name: 'Razer BlackShark V2 Pro 無線耳機', model: 'BS-V2P-2026',
+        img: 'Razer BlackShark V2 Pro 無線耳機.jpg',
+        price: 5990, originalPrice: 6790, stock: '現貨供應', rating: 4.7, popularity: 82, tags: ['hot'],
+        cores: '50mm 鍍鈦單體', clock: '70 小時續航', memory: '2.4GHz / 藍牙', power: 5, warranty: '2 年原廠保固',
+        specs: '電競無線耳麥｜THX 空間音效',
+        desc: '超清晰寬頻麥克風與精準聽音辨位，競技溝通零延遲。'
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('tg_cart') || '[]');
+    let favorites = JSON.parse(localStorage.getItem('tg_favs') || '[]');
+    let orders = JSON.parse(localStorage.getItem('tg_orders') || '[]');
+    let member = JSON.parse(localStorage.getItem('tg_member') || 'null');
+    let activeCoupon = null;
+
+    const COUPONS = {
+      'TECH2026': { type: 'fixed', value: 1500, min: 10000, label: '滿萬折 NT$ 1,500' },
+      'VIP95': { type: 'percent', value: 0.05, min: 0, label: '全館 95 折' }
+    };
+
+    function formatNT(amount) {
+      return `NT$ ${Number(amount || 0).toLocaleString('zh-TW')}`;
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('page-loader').classList.add('hidden-loader');
+      }, 300);
+
+      initFilterOptions();
+      renderHighlightTab('hot', document.querySelector('#highlight-tabs button'));
+      applyFilters();
+      initDiyBuilder();
+      initComparisonSelectors();
+      updateCartUI();
+      updateMemberUI();
+
+      document.getElementById('nav-search-input').addEventListener('input', (e) => {
+        document.getElementById('filter-search').value = e.target.value;
+        applyFilters();
+        navigateTo('catalog');
+      });
+      document.getElementById('mobile-search-input').addEventListener('input', (e) => {
+        document.getElementById('filter-search').value = e.target.value;
+        applyFilters();
+        navigateTo('catalog');
+      });
+    });
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const color = type === 'error' ? 'border-rose-400/60 text-rose-200 bg-rose-950/90' : 'border-cyan-400/60 text-cyan-100 bg-slate-900/95';
+      div.className = `pointer-events-auto glass-panel border ${color} px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl flex items-center gap-2 transition-all duration-300`;
+      div.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-rose-400' : 'fa-bolt text-cyan-400'}"></i><span>${msg}</span>`;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transform = 'translateX(20px)';
+        setTimeout(() => div.remove(), 300);
+      }, 2800);
+    }
+
+    function createProductCardHTML(p) {
+      const discountPct = Math.round((1 - p.price / p.originalPrice) * 100);
+      const isFav = favorites.includes(p.id);
+      const imgBlock = p.img
+        ? `<div class="w-full h-44 bg-white border border-slate-100 rounded-xl mb-3 overflow-hidden flex items-center justify-center p-2 cursor-pointer" onclick="openProductModal('${p.id}')">
+             <img src="${p.img}" alt="${p.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition duration-300" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'text-slate-500 text-[11px] text-center px-2 break-all\\'><i class=\\'fa-solid fa-triangle-exclamation text-xl mb-1 block text-amber-500\\'></i>找不到檔案：<br/><span class=\\'font-mono text-rose-500 font-bold\\'>${p.img}</span></div>'" />
+           </div>`
+        : `<div class="w-full h-44 bg-emerald-50 border border-emerald-100 rounded-xl mb-3 flex flex-col items-center justify-center text-emerald-700 cursor-pointer" onclick="openProductModal('${p.id}')">
+             <i class="fa-solid fa-microchip text-3xl mb-1.5"></i>
+             <span class="text-[11px] font-tech tracking-wider">${p.model}</span>
+           </div>`;
+      return `
+        <article class="product-card glass-panel rounded-2xl p-4 flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">${p.category}</span>
+              ${discountPct > 0 ? `<span class="px-2 py-0.5 rounded-lg bg-rose-500 text-white text-[11px] font-bold">-${discountPct}%</span>` : ''}
+            </div>
+            <button type="button" onclick="event.stopPropagation(); toggleFavorite('${p.id}')" class="w-8 h-8 shrink-0 rounded-full bg-slate-50 hover:bg-emerald-50 flex items-center justify-center border border-slate-200 transition">
+              <i class="fa-${isFav ? 'solid text-rose-500' : 'regular text-slate-400'} fa-heart text-xs"></i>
+            </button>
+          </div>
+          ${imgBlock}
+          <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1.5">
+            <span>${p.brand}｜${p.model}</span>
+            <span class="text-amber-500"><i class="fa-solid fa-star"></i> ${p.rating}</span>
+          </div>
+          <h3 onclick="openProductModal('${p.id}')" class="font-bold text-base text-slate-900 hover:text-emerald-600 transition cursor-pointer line-clamp-2 min-h-[2.8rem]">${p.name}</h3>
+          <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">${p.specs}</p>
+          <div class="mt-auto pt-4 flex items-baseline justify-between">
+            <div>
+              <span class="font-tech text-lg font-bold text-emerald-600">${formatNT(p.price)}</span>
+              <span class="block text-[11px] text-slate-400 line-through">${formatNT(p.originalPrice)}</span>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${p.stock}</span>
+          </div>
+          <div class="grid grid-cols-5 gap-2 mt-3">
+            <button type="button" onclick="openProductModal('${p.id}')" class="col-span-2 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs text-slate-700 transition">詳情</button>
+            <button type="button" onclick="addToCart('${p.id}')" class="col-span-3 neon-btn py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1">
+              <i class="fa-solid fa-cart-plus"></i> 加入
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHighlightTab(tag, btnEl) {
+      document.querySelectorAll('#highlight-tabs .tab-btn').forEach(b => {
+        b.className = 'tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:border-emerald-400 transition';
+      });
+      if (btnEl) {
+        btnEl.className = 'tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 border border-emerald-600 text-white transition';
+      }
+      const list = PRODUCTS.filter(p => p.tags.includes(tag)).slice(0, 4);
+      document.getElementById('highlight-grid').innerHTML = list.map(createProductCardHTML).join('');
+    }
+
+    function initFilterOptions() {
+      const cats = [...new Set(PRODUCTS.map(p => p.category))];
+      const brands = [...new Set(PRODUCTS.map(p => p.brand))];
+      const catSel = document.getElementById('filter-category');
+      const brandSel = document.getElementById('filter-brand');
+      cats.forEach(c => catSel.innerHTML += `<option value="${c}">${c}</option>`);
+      brands.forEach(b => brandSel.innerHTML += `<option value="${b}">${b}</option>`);
+    }
+
+    function quickFilterCategory(cat) {
+      document.getElementById('filter-category').value = cat;
+      applyFilters();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function applyFilters() {
+      const kw = document.getElementById('filter-search').value.trim().toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+      const brand = document.getElementById('filter-brand').value;
+      const priceRange = document.getElementById('filter-price').value;
+      const sortBy = document.getElementById('filter-sort').value;
+
+      let res = PRODUCTS.filter(p => {
+        const matchKw = !kw || p.name.toLowerCase().includes(kw) || p.model.toLowerCase().includes(kw) || p.specs.toLowerCase().includes(kw);
+        const matchCat = cat === 'ALL' || p.category === cat;
+        const matchBrand = brand === 'ALL' || p.brand === brand;
+        let matchPrice = true;
+        if (priceRange !== 'ALL') {
+          const [min, max] = priceRange.split('-').map(Number);
+          matchPrice = p.price >= min && p.price <= max;
+        }
+        return matchKw && matchCat && matchBrand && matchPrice;
+      });
+
+      if (sortBy === 'price-asc') res.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'price-desc') res.sort((a, b) => b.price - a.price);
+      else res.sort((a, b) => b.popularity - a.popularity);
+
+      document.getElementById('catalog-count').textContent = `顯示 ${res.length} 項商品`;
+      const grid = document.getElementById('product-grid');
+      if (res.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-10 text-center text-slate-400">找不到符合條件的商品，請嘗試清除篩選條件。</div>`;
+      } else {
+        grid.innerHTML = res.map(createProductCardHTML).join('');
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('nav-search-input').value = '';
+      document.getElementById('filter-category').value = 'ALL';
+      document.getElementById('filter-brand').value = 'ALL';
+      document.getElementById('filter-price').value = 'ALL';
+      document.getElementById('filter-sort').value = 'popular';
+      applyFilters();
+      showToast('已清除所有篩選條件');
+    }
+
+    function saveCart() {
+      localStorage.setItem('tg_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const exist = cart.find(i => i.id === productId);
+      if (exist) exist.qty += 1;
+      else cart.push({ id: productId, qty: 1 });
+      saveCart();
+
+      const badge = document.getElementById('cart-badge');
+      badge.classList.remove('badge-pop');
+      void badge.offsetWidth;
+      badge.classList.add('badge-pop');
+      showToast(`已加入購物車：${p.name}`);
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
+      saveCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      saveCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      showToast('購物車已清空');
+    }
+
+    function calculateTotals() {
+      let subtotal = 0;
+      let totalQty = 0;
+      cart.forEach(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (p) {
+          subtotal += p.price * item.qty;
+          totalQty += item.qty;
+        }
+      });
+      let discount = 0;
+      if (activeCoupon && subtotal >= activeCoupon.min) {
+        discount = activeCoupon.type === 'fixed' ? activeCoupon.value : Math.round(subtotal * activeCoupon.value);
+      }
+      return { subtotal, discount, totalQty, final: Math.max(0, subtotal - discount) };
+    }
+
+    function updateCartUI() {
+      const { discount, totalQty, final } = calculateTotals();
+      document.getElementById('cart-badge').textContent = totalQty;
+      document.getElementById('cart-drawer-count').textContent = `${totalQty} 件`;
+      document.getElementById('cart-drawer-discount').textContent = `- ${formatNT(discount)}`;
+      document.getElementById('cart-drawer-total').textContent = formatNT(final);
+
+      const container = document.getElementById('cart-items-container');
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center text-slate-500 py-12 text-sm"><i class="fa-solid fa-box-open text-3xl mb-2 block"></i>購物車目前是空的</div>`;
+      } else {
+        container.innerHTML = cart.map(item => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          if (!p) return '';
+          return `
+            <div class="flex gap-3 p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 items-center justify-between">
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold text-white truncate">${p.name}</p>
+                <p class="text-[11px] text-cyan-300 font-tech mt-0.5">${formatNT(p.price)}</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <button type="button" onclick="changeQty('${p.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">-</button>
+                  <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                  <button type="button" onclick="changeQty('${p.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">+</button>
+                </div>
+              </div>
+              <button type="button" onclick="removeFromCart('${p.id}')" class="text-slate-500 hover:text-rose-400 p-2">
+                <i class="fa-solid fa-trash text-xs"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+      renderCheckoutSummary();
+    }
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      const isHidden = drawer.classList.contains('translate-x-full');
+      if (isHidden) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function openProductModal(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const modalImg = p.img
+        ? `<div class="w-full h-56 bg-white rounded-2xl p-3 flex items-center justify-center overflow-hidden">
+             <img src="${p.img}" alt="${p.name}" class="max-h-full max-w-full object-contain" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'text-slate-500 text-xs text-center px-3 break-all\\'><i class=\\'fa-solid fa-triangle-exclamation text-2xl mb-1 block text-amber-500\\'></i>找不到檔案：<br/><span class=\\'font-mono text-rose-500 font-bold\\'>${p.img}</span></div>'" />
+           </div>`
+        : '';
+      document.getElementById('product-modal-content').innerHTML = `
+        <div class="space-y-4">
+          ${modalImg}
+          <span class="inline-block text-xs px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">${p.category}</span>
+          <h3 class="text-2xl font-black text-white">${p.name}</h3>
+          <p class="text-xs text-slate-400">型號：${p.model}｜品牌：${p.brand}｜評價：${p.rating} ★</p>
+          <p class="text-sm text-slate-300 leading-relaxed">${p.desc}</p>
+          <div class="bg-slate-900/80 rounded-xl p-4 text-xs space-y-1.5 border border-slate-800">
+            <p><span class="text-slate-400">核心規格：</span>${p.specs}</p>
+            <p><span class="text-slate-400">保固資訊：</span>${p.warranty}</p>
+            <p><span class="text-slate-400">庫存狀態：</span><span class="text-emerald-300">${p.stock}</span></p>
+          </div>
+          <div class="flex items-baseline gap-3">
+            <span class="font-tech text-2xl font-black text-cyan-300">${formatNT(p.price)}</span>
+            <span class="text-xs text-slate-500 line-through">${formatNT(p.originalPrice)}</span>
+          </div>
+          <button type="button" onclick="addToCart('${p.id}'); closeProductModal();" class="w-full neon-btn py-3 rounded-xl font-bold text-sm">
+            <i class="fa-solid fa-cart-plus mr-1"></i> 立即加入購物車
+          </button>
+        </div>
+      `;
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const DIY_SLOTS = [
+      { key: 'CPU', label: 'CPU 中央處理器', cat: 'CPU 中央處理器', icon: 'fa-microchip' },
+      { key: 'MB', label: '主機板', cat: '主機板', icon: 'fa-chess-board' },
+      { key: 'GPU', label: 'GPU 顯示卡', cat: 'GPU 顯示卡', icon: 'fa-vr-cardboard' },
+      { key: 'RAM', label: 'RAM 記憶體', cat: 'RAM 記憶體', icon: 'fa-memory' },
+      { key: 'SSD', label: 'SSD 固態硬碟', cat: 'SSD 固態硬碟', icon: 'fa-hard-drive' },
+      { key: 'PSU', label: '電源供應器', cat: '電源供應器', icon: 'fa-plug' },
+      { key: 'CASE', label: '電腦機殼', cat: '電腦機殼', icon: 'fa-server' },
+      { key: 'COOL', label: 'CPU 散熱器', cat: 'CPU 散熱器', icon: 'fa-fan' }
+    ];
+
+    function initDiyBuilder() {
+      const container = document.getElementById('diy-selectors');
+      container.innerHTML = DIY_SLOTS.map(slot => {
+        const opts = PRODUCTS.filter(p => p.category === slot.cat);
+        return `
+          <div class="grid sm:grid-cols-12 gap-3 items-center bg-slate-900/60 border border-slate-800 rounded-2xl p-3">
+            <div class="sm:col-span-4 flex items-center gap-2.5 text-sm font-bold text-slate-200">
+              <div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
+                <i class="fa-solid ${slot.icon}"></i>
+              </div>
+              <span>${slot.label}</span>
+            </div>
+            <div class="sm:col-span-8">
+              <select id="diy-${slot.key}" onchange="updateDiySummary()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none focus:border-cyan-400">
+                <option value="">-- 請選擇 ${slot.label} --</option>
+                ${opts.map(o => `<option value="${o.id}">${o.name} (${formatNT(o.price)})</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateDiySummary() {
+      let total = 0;
+      let wattNeed = 0;
+      let psuWatt = 0;
+      let cpuObj = null;
+      let mbObj = null;
+      const lines = [];
+
+      DIY_SLOTS.forEach(slot => {
+        const val = document.getElementById(`diy-${slot.key}`).value;
+        if (!val) return;
+        const p = PRODUCTS.find(x => x.id === val);
+        if (!p) return;
+        total += p.price;
+        if (slot.key === 'PSU') psuWatt = p.power;
+        else wattNeed += (p.power || 0);
+        if (slot.key === 'CPU') cpuObj = p;
+        if (slot.key === 'MB') mbObj = p;
+        lines.push(`<div class="flex justify-between text-slate-300"><span class="truncate pr-2">${p.name}</span><span class="text-cyan-300 shrink-0">${formatNT(p.price)}</span></div>`);
+      });
+
+      document.getElementById('diy-summary-list').innerHTML = lines.length ? lines.join('') : '<p class="text-slate-500">尚未選擇任何組件，請由左側挑選。</p>';
+      document.getElementById('diy-wattage').textContent = `${wattNeed} W`;
+      document.getElementById('diy-total-price').textContent = formatNT(total);
+
+      const compatBox = document.getElementById('diy-compat-box');
+      const issues = [];
+      if (cpuObj && mbObj && cpuObj.socket !== mbObj.socket) {
+        issues.push(`腳位不相容：${cpuObj.brand} CPU (${cpuObj.socket}) 無法安裝於 (${mbObj.socket}) 主機板。`);
+      }
+      if (psuWatt > 0 && wattNeed > psuWatt * 0.85) {
+        issues.push(`供電吃緊：預估功耗 ${wattNeed}W，建議選購更高瓦數電源供應器。`);
+      }
+
+      if (issues.length > 0) {
+        compatBox.className = 'rounded-2xl p-3.5 text-xs border border-rose-500/40 bg-rose-500/15 text-rose-300 space-y-1';
+        compatBox.innerHTML = issues.map(i => `<p><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${i}</p>`).join('');
+      } else {
+        compatBox.className = 'rounded-2xl p-3.5 text-xs border border-emerald-500/30 bg-emerald-500/10 text-emerald-300';
+        compatBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> 所有已選硬體相容性檢查通過！`;
+      }
+    }
+
+    function addDiyToCart() {
+      let added = 0;
+      DIY_SLOTS.forEach(slot => {
+        const val = document.getElementById(`diy-${slot.key}`).value;
+        if (val) {
+          addToCart(val);
+          added++;
+        }
+      });
+      if (added === 0) showToast('請先在 DIY 組裝區選擇至少一項零件！', 'error');
+      else showToast(`已將 ${added} 項組裝零件一鍵加入購物車！`);
+    }
+
+    function initComparisonSelectors() {
+      const s1 = document.getElementById('cmp-1');
+      const s2 = document.getElementById('cmp-2');
+      const s3 = document.getElementById('cmp-3');
+      const opts = PRODUCTS.map(p => `<option value="${p.id}">${p.brand} - ${p.name}</option>`).join('');
+      s1.innerHTML = opts; s2.innerHTML = opts; s3.innerHTML = opts;
+      s1.value = 'cpu-1'; s2.value = 'cpu-2'; s3.value = 'gpu-1';
+      renderComparisonTable();
+    }
+
+    function renderComparisonTable() {
+      const items = [
+        PRODUCTS.find(p => p.id === document.getElementById('cmp-1').value),
+        PRODUCTS.find(p => p.id === document.getElementById('cmp-2').value),
+        PRODUCTS.find(p => p.id === document.getElementById('cmp-3').value)
+      ];
+      document.getElementById('cmp-thead').innerHTML = `
+        <th class="p-3.5 w-32">比較項目</th>
+        ${items.map(i => `<th class="p-3.5 text-white">${i.name}</th>`).join('')}
+      `;
+      const rows = [
+        { label: '品牌', key: 'brand' },
+        { label: '型號', key: 'model' },
+        { label: '核心數/規格', key: 'cores' },
+        { label: '時脈/速度', key: 'clock' },
+        { label: '記憶體/容量', key: 'memory' },
+        { label: '功耗 (W)', key: 'power' },
+        { label: '保固', key: 'warranty' },
+        { label: '優惠價格', key: 'price', fmt: formatNT }
+      ];
+      document.getElementById('cmp-tbody').innerHTML = rows.map(r => {
+        const vals = items.map(i => i[r.key]);
+        const isDiff = new Set(vals).size > 1;
+        return `
+          <tr>
+            <td class="p-3 text-slate-400 font-medium">${r.label}</td>
+            ${items.map(i => {
+              const v = r.fmt ? r.fmt(i[r.key]) : i[r.key];
+              return `<td class="p-3 ${isDiff ? 'spec-diff' : 'text-slate-200'}">${v}</td>`;
+            }).join('')}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(x => x !== id);
+        showToast('已取消收藏');
+      } else {
+        favorites.push(id);
+        showToast('已加入收藏清單！');
+      }
+      localStorage.setItem('tg_favs', JSON.stringify(favorites));
+      applyFilters();
+      updateMemberUI();
+    }
+
+    function openMemberModal() {
+      const m = document.getElementById('member-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeMemberModal() {
+      const m = document.getElementById('member-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function handleMemberLogin(e) {
+      e.preventDefault();
+      member = {
+        name: document.getElementById('login-name').value.trim(),
+        email: document.getElementById('login-email').value.trim(),
+        tier: '鑽石尊榮會員'
+      };
+      localStorage.setItem('tg_member', JSON.stringify(member));
+      updateMemberUI();
+      closeMemberModal();
+      showToast(`歡迎回來，${member.name}！`);
+    }
+
+    function logoutMember() {
+      member = null;
+      localStorage.removeItem('tg_member');
+      updateMemberUI();
+      showToast('已安全登出會員帳號');
+    }
+
+    function updateMemberUI() {
+      document.getElementById('member-name-display').textContent = member ? member.name : '訪客模式';
+      document.getElementById('member-tier-badge').textContent = member ? member.tier : '尚未登入';
+      document.getElementById('member-fav-count').textContent = favorites.length;
+      document.getElementById('member-order-count').textContent = orders.length;
+      const list = document.getElementById('member-orders-list');
+      if (orders.length > 0) {
+        list.innerHTML = orders.map(o => `<li><span class="font-tech text-cyan-300">${o.id}</span>｜${o.date}｜${formatNT(o.total)} (${o.payment})</li>`).join('');
+      }
+    }
+
+    function quickUseCoupon(code) {
+      document.getElementById('member-coupon-input').value = code;
+      document.getElementById('chk-coupon-input').value = code;
+      applyCouponCode('member-coupon-input');
+    }
+
+    function applyCouponCode(inputId) {
+      const code = document.getElementById(inputId).value.trim().toUpperCase();
+      if (!COUPONS[code]) {
+        showToast('優惠代碼無效，請試試 TECH2026 或 VIP95', 'error');
+        return;
+      }
+      activeCoupon = { code, ...COUPONS[code] };
+      updateCartUI();
+      showToast(`成功套用優惠券 ${code} (${activeCoupon.label})`);
+    }
+
+    function renderCheckoutSummary() {
+      const container = document.getElementById('checkout-items');
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-slate-500">購物車目前無商品。</p>';
+      } else {
+        container.innerHTML = cart.map(item => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          return p ? `<div class="flex justify-between"><span>${p.name} x${item.qty}</span><span class="text-cyan-300">${formatNT(p.price * item.qty)}</span></div>` : '';
+        }).join('');
+      }
+      const shipInput = document.querySelector('input[name="shipping"]:checked');
+      const shipFee = shipInput ? Number(shipInput.value) : 150;
+      const { subtotal, discount, final } = calculateTotals();
+      document.getElementById('chk-subtotal').textContent = formatNT(subtotal);
+      document.getElementById('chk-discount').textContent = `- ${formatNT(discount)}`;
+      document.getElementById('chk-shipping').textContent = shipFee === 0 ? '免運費' : formatNT(shipFee);
+      document.getElementById('chk-total').textContent = formatNT(subtotal > 0 ? final + shipFee : 0);
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast('購物車是空的，無法結帳！', 'error');
+        return;
+      }
+      const shipFee = Number(document.querySelector('input[name="shipping"]:checked').value);
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      const { final } = calculateTotals();
+      const grandTotal = final + shipFee;
+      const orderId = 'TG-' + Date.now().toString().slice(-8);
+      const buyerName = document.getElementById('chk-name').value.trim();
+
+      orders.unshift({ id: orderId, date: new Date().toLocaleDateString('zh-TW'), total: grandTotal, payment });
+      localStorage.setItem('tg_orders', JSON.stringify(orders));
+
+      document.getElementById('succ-order-id').textContent = orderId;
+      document.getElementById('succ-name').textContent = buyerName;
+      document.getElementById('succ-payment').textContent = payment;
+      document.getElementById('succ-total').textContent = formatNT(grandTotal);
+
+      const modal = document.getElementById('order-success-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+
+      cart = [];
+      activeCoupon = null;
+      saveCart();
+      updateMemberUI();
+      e.target.reset();
+    }
+
+    function closeOrderSuccessModal() {
+      const modal = document.getElementById('order-success-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
